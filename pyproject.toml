@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pareido-guard"
+version = "0.1.0"
+description = "Deterministic pareidolia-cue scanner for images (no AI, no API)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Rayan HADDOUM" }]
+keywords = ["pareidolia", "computer-vision", "opencv", "image-analysis", "deterministic"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy",
+    "opencv-python-headless",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+pareido = "pareido_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rayan-haddoum/pareido-guard"
+
+[tool.setuptools.packages.find]
+include = ["pareido_guard*"]
